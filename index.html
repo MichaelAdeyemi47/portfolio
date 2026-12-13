@@ -6,34 +6,33 @@
   <meta name="description" content="Portfolio of Michael (Aremu) Adeyemi, final-year Computing (Cloud) student at TU Dublin.">
   <title>Michael Adeyemi | Cloud Computing Student</title>
 
-  <!-- Bootstrap 5.3 and Bootstrap Icons (stored locally in /vendor so the site works offline) -->
+  <!-- Bootstrap + icons -->
   <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
 
-  <!-- Google Fonts: Inter for body text, Space Grotesk for headings -->
+  <!-- fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <!-- My own styles -->
+  <!-- my css -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 
-<!-- Scrollspy: highlights the navbar link for the section currently on screen -->
+<!-- scrollspy highlights the current section in the navbar -->
 <body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="80" tabindex="0">
 
-  <!-- Skip link for keyboard users -->
   <a class="visually-hidden-focusable skip-link" href="#about">Skip to main content</a>
 
-  <!-- Reading progress bar (filled in by JS as you scroll) -->
+  <!-- scroll progress bar -->
   <div class="progress scroll-progress rounded-0" role="progressbar" aria-label="Page scroll progress">
     <div class="progress-bar" id="scrollBar" style="width: 0%"></div>
   </div>
 
-  <!-- ========== NAVBAR ========== -->
+  <!-- Navbar -->
   <nav id="mainNav" class="navbar navbar-expand-lg sticky-top shadow-sm">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="#hero">M<span class="text-accent">A</span></a>
+      <a class="navbar-brand fw-bold" href="#hero">Michael Adeyemi</a>
 
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks"
               aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,7 +49,7 @@
           <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
           <li class="nav-item"><a class="nav-link" href="#hobbies">Hobbies</a></li>
           <li class="nav-item ms-lg-2">
-            <!-- Dark / light mode toggle -->
+            <!-- dark mode button -->
             <button id="themeToggle" class="btn btn-sm btn-outline-secondary" type="button"
                     aria-label="Switch colour theme" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Switch light / dark mode">
               <i class="bi bi-moon-stars" id="themeIcon"></i>
@@ -61,25 +60,24 @@
     </div>
   </nav>
 
-  <!-- ========== 1. HERO ========== -->
-  <header id="hero" class="hero d-flex align-items-center">
+  <!-- Hero -->
+  <header id="hero" class="hero">
     <div class="container">
       <div class="row align-items-center g-4 g-lg-5">
         <div class="col-lg-7 order-2 order-lg-1 text-center text-lg-start">
-          <p class="eyebrow mb-2">Hi, I'm</p>
-          <h1 class="display-4 fw-bold mb-2">Michael <span class="text-accent">"Aremu"</span> Adeyemi</h1>
-          <!-- typing effect text goes in #typed -->
+          <p class="mb-1">Hi, I'm</p>
+          <h1 class="display-5 fw-bold mb-2">Michael "Aremu" Adeyemi</h1>
           <p class="lead fs-3 mb-4">
             <span id="typed" aria-live="polite">Cloud Computing Student</span><span class="cursor" aria-hidden="true">|</span>
           </p>
-          <p class="mb-4 text-body-secondary hero-intro">
+          <p class="mb-4 hero-intro">
             Final-year BSc Computing student (Cloud stream) at TU Dublin, Tallaght.
             I like building things that work in the real world, from full-stack web apps to virtual labs and cloud infrastructure.
           </p>
           <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start">
-            <a href="#projects" class="btn btn-accent btn-lg"><i class="bi bi-grid me-2"></i>View my projects</a>
-            <button class="btn btn-outline-accent btn-lg" data-bs-toggle="modal" data-bs-target="#contactModal">
-              <i class="bi bi-envelope me-2"></i>Get in touch
+            <a href="#projects" class="btn btn-hero btn-lg">View my projects</a>
+            <button class="btn btn-hero-outline btn-lg" data-bs-toggle="modal" data-bs-target="#contactModal">
+              Get in touch
             </button>
           </div>
           <div class="d-flex gap-3 mt-4 justify-content-center justify-content-lg-start social">
@@ -92,18 +90,17 @@
           </div>
         </div>
         <div class="col-lg-5 order-1 order-lg-2 text-center">
-          <img src="images/profile.jpg" alt="Headshot of Michael Adeyemi" class="profile-img rounded-circle shadow" width="320" height="320">
+          <img src="images/profile.jpg" alt="Headshot of Michael Adeyemi" class="profile-img" width="320" height="320">
         </div>
       </div>
     </div>
-    <a href="#about" class="scroll-down d-none d-md-block" aria-label="Scroll to About section"><i class="bi bi-chevron-double-down"></i></a>
   </header>
 
   <main>
-    <!-- ========== 2. ABOUT ========== -->
-    <section id="about" class="section reveal">
+    <!-- About -->
+    <section id="about" class="section">
       <div class="container">
-        <h2 class="section-title">About me</h2>
+        <h2 class="section-title mb-4">About me</h2>
         <div class="row g-4 align-items-start">
           <div class="col-lg-7">
             <p>
@@ -123,23 +120,23 @@
             </p>
           </div>
           <div class="col-lg-5">
-            <!-- Quick facts list (Bootstrap list group) -->
             <ul class="list-group list-group-flush quick-facts shadow-sm rounded-3">
-              <li class="list-group-item"><i class="bi bi-geo-alt me-2 text-accent"></i>Dublin, Ireland</li>
-              <li class="list-group-item"><i class="bi bi-mortarboard me-2 text-accent"></i>BSc Computing (Cloud), graduating 2027</li>
-              <li class="list-group-item"><i class="bi bi-cloud-check me-2 text-accent"></i>AWS Academy Cloud Foundations badge</li>
-              <li class="list-group-item"><i class="bi bi-translate me-2 text-accent"></i>English (fluent), French (intermediate)</li>
-              <li class="list-group-item"><i class="bi bi-briefcase me-2 text-accent"></i>Open to graduate roles</li>
+              <li class="list-group-item"><i class="bi bi-geo-alt me-2 text-main"></i>Dublin, Ireland</li>
+              <li class="list-group-item"><i class="bi bi-mortarboard me-2 text-main"></i>BSc Computing (Cloud), graduating 2027</li>
+              <li class="list-group-item"><i class="bi bi-cloud-check me-2 text-main"></i>AWS Academy Cloud Foundations badge</li>
+              <li class="list-group-item"><i class="bi bi-translate me-2 text-main"></i>English (fluent), French (intermediate)</li>
+              <li class="list-group-item"><i class="bi bi-briefcase me-2 text-main"></i>Open to graduate roles</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========== 3. EDUCATION ========== -->
-    <section id="education" class="section section-alt reveal">
+    <!-- Education -->
+    <section id="education" class="section section-alt">
       <div class="container">
         <h2 class="section-title">Education</h2>
+        <p class="section-subtitle">BSc (Hons) in Computing at TU Dublin, with module results for each year.</p>
 
         <div class="card edu-card border-0 shadow-sm mb-4">
           <div class="card-body d-md-flex justify-content-between align-items-center">
@@ -147,11 +144,11 @@
               <h3 class="h5 mb-1">BSc (Hons) in Computing, Cloud stream</h3>
               <p class="mb-0 text-body-secondary">Technological University Dublin, Tallaght Campus</p>
             </div>
-            <span class="badge text-bg-accent fs-6 mt-2 mt-md-0">Sept 2023 – 2027 (expected)</span>
+            <span class="badge text-bg-main fs-6 mt-2 mt-md-0">Sept 2023 – 2027 (expected)</span>
           </div>
         </div>
 
-        <!-- Module grades per year, Year 4 open by default -->
+        <!-- grades for each year -->
         <div class="accordion shadow-sm" id="gradesAccordion">
 
           <div class="accordion-item">
@@ -257,20 +254,20 @@
       </div>
     </section>
 
-    <!-- ========== 4. PROJECTS ========== -->
-    <section id="projects" class="section reveal">
+    <!-- Projects -->
+    <section id="projects" class="section">
       <div class="container">
         <h2 class="section-title">Projects</h2>
-        <p class="text-body-secondary mb-4">Filter by type or search by name or technology. Click a project for more detail.</p>
+        <p class="section-subtitle">Filter by type or search by name or technology. Click a project for more detail.</p>
 
-        <!-- Filter buttons + search box -->
+        <!-- filter + search -->
         <div class="d-flex flex-column flex-md-row gap-3 justify-content-between mb-4">
           <div class="btn-group flex-wrap" role="group" aria-label="Filter projects by category" id="filterButtons">
-            <button type="button" class="btn btn-outline-accent active" data-filter="all">All</button>
-            <button type="button" class="btn btn-outline-accent" data-filter="cloud">Cloud</button>
-            <button type="button" class="btn btn-outline-accent" data-filter="web">Web</button>
-            <button type="button" class="btn btn-outline-accent" data-filter="data">Data</button>
-            <button type="button" class="btn btn-outline-accent" data-filter="games">Games</button>
+            <button type="button" class="btn btn-outline-main active" data-filter="all">All</button>
+            <button type="button" class="btn btn-outline-main" data-filter="cloud">Cloud</button>
+            <button type="button" class="btn btn-outline-main" data-filter="web">Web</button>
+            <button type="button" class="btn btn-outline-main" data-filter="data">Data</button>
+            <button type="button" class="btn btn-outline-main" data-filter="games">Games</button>
           </div>
           <div class="input-group search-box">
             <span class="input-group-text"><i class="bi bi-search"></i></span>
@@ -278,93 +275,71 @@
           </div>
         </div>
 
-        <!-- Project cards get added here by script.js -->
+        <!-- cards are added by script.js -->
         <div class="row g-4" id="projectGrid"></div>
         <p id="noResults" class="text-center text-body-secondary mt-4 d-none">No projects match that search. Try another word.</p>
       </div>
     </section>
 
-    <!-- ========== 5. EXPERIENCE ========== -->
-    <section id="experience" class="section section-alt reveal">
+    <!-- Experience -->
+    <section id="experience" class="section section-alt">
       <div class="container">
         <h2 class="section-title">Work experience</h2>
-        <div class="timeline">
+        <p class="section-subtitle">Part-time jobs I've had alongside college.</p>
+        <div class="jobs">
 
-          <div class="timeline-item">
-            <div class="card border-0 shadow-sm">
-              <div class="card-body">
-                <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
-                  <h3 class="h5 mb-0">Health Care Assistant <span class="text-body-secondary fw-normal">· Comfort Keepers</span></h3>
-                  <span class="badge text-bg-light">Sept 2025 – Dec 2026</span>
-                </div>
-                <ul class="mb-0">
+          <div class="job">
+            <h3 class="h5 mb-0">Health Care Assistant <span class="text-body-secondary fw-normal">· Comfort Keepers</span></h3>
+            <p class="job-dates mb-2">Sept 2025 – Dec 2026</p>
+            <ul class="mb-0">
                   <li>Delivered person-centred care to older adults in their homes.</li>
                   <li>Managed my own schedule across multiple client visits, with a strong record for reliability.</li>
                   <li>Built trust and communicated clearly with clients, families and the care team.</li>
                 </ul>
-              </div>
-            </div>
           </div>
 
-          <div class="timeline-item">
-            <div class="card border-0 shadow-sm">
-              <div class="card-body">
-                <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
-                  <h3 class="h5 mb-0">Sales Assistant <span class="text-body-secondary fw-normal">· CeX</span></h3>
-                  <span class="badge text-bg-light">May 2023 – Sept 2023</span>
-                </div>
-                <ul class="mb-0">
+          <div class="job">
+            <h3 class="h5 mb-0">Sales Assistant <span class="text-body-secondary fw-normal">· CeX</span></h3>
+            <p class="job-dates mb-2">May 2023 – Sept 2023</p>
+            <ul class="mb-0">
                   <li>Advised customers on phones, consoles and laptops, becoming a go-to person for technical questions.</li>
                   <li>Handled customer complaints independently and turned them into positive outcomes.</li>
                   <li>Helped onboard new staff on the CeX grading system and store processes.</li>
                 </ul>
-              </div>
-            </div>
           </div>
 
-          <div class="timeline-item">
-            <div class="card border-0 shadow-sm">
-              <div class="card-body">
-                <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
-                  <h3 class="h5 mb-0">Facility Support <span class="text-body-secondary fw-normal">· National Basketball Arena</span></h3>
-                  <span class="badge text-bg-light">July 2022 – Sept 2024</span>
-                </div>
-                <ul class="mb-0">
+          <div class="job">
+            <h3 class="h5 mb-0">Facility Support <span class="text-body-secondary fw-normal">· National Basketball Arena</span></h3>
+            <p class="job-dates mb-2">July 2022 – Sept 2024</p>
+            <ul class="mb-0">
                   <li>Guided event attendees and kept busy events running smoothly.</li>
                   <li>Handled ticket and merchandise sales accurately under pressure.</li>
                   <li>Supported event setup and logistics as part of a team.</li>
                 </ul>
-              </div>
-            </div>
           </div>
 
-          <div class="timeline-item">
-            <div class="card border-0 shadow-sm">
-              <div class="card-body">
-                <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
-                  <h3 class="h5 mb-0">Shop Assistant <span class="text-body-secondary fw-normal">· St. Vincent De Paul</span></h3>
-                  <span class="badge text-bg-light">May 2022 – Sept 2022</span>
-                </div>
-                <ul class="mb-0">
+          <div class="job">
+            <h3 class="h5 mb-0">Shop Assistant <span class="text-body-secondary fw-normal">· St. Vincent De Paul</span></h3>
+            <p class="job-dates mb-2">May 2022 – Sept 2022</p>
+            <ul class="mb-0">
                   <li>Sorted, priced and displayed stock, and kept the shop floor organised.</li>
                   <li>Gave friendly support to customers in a community setting.</li>
                 </ul>
-              </div>
-            </div>
           </div>
 
         </div>
       </div>
     </section>
 
-    <!-- ========== 6. SKILLS & ACHIEVEMENTS ========== -->
-    <section id="skills" class="section reveal">
+    <!-- Skills & Achievements -->
+    <section id="skills" class="section">
       <div class="container">
         <h2 class="section-title">Skills &amp; achievements</h2>
+        <p class="section-subtitle">What I can do, and a few things I'm proud of.</p>
 
         <div class="row g-4">
           <div class="col-lg-7">
-            <!-- Skills split into tabs (Bootstrap nav pills + tab panes) -->
+            <!-- skill tabs -->
             <ul class="nav nav-pills mb-3 flex-wrap gap-1" id="skillTabs" role="tablist">
               <li class="nav-item" role="presentation">
                 <button class="nav-link active" id="cloud-tab" data-bs-toggle="pill" data-bs-target="#cloud-pane" type="button" role="tab" aria-controls="cloud-pane" aria-selected="true">Cloud &amp; systems</button>
@@ -381,27 +356,27 @@
             </ul>
             <div class="tab-content card border-0 shadow-sm p-4" id="skillTabContent">
               <div class="tab-pane fade show active" id="cloud-pane" role="tabpanel" aria-labelledby="cloud-tab" tabindex="0">
-                <div class="skill-chips">
+                <div class="skill-list">
                   <span>AWS (EC2, S3, VPC)</span><span>Azure</span><span>Virtualisation (VirtualBox, QEMU)</span>
                   <span>Linux (Ubuntu, Kali)</span><span>Bash scripting</span><span>Network storage (NAS)</span>
                   <span>Cisco IOS: VLANs, OSPF, RIP</span><span>Subnetting (CIDR, VLSM)</span><span>Security fundamentals</span>
                 </div>
               </div>
               <div class="tab-pane fade" id="dev-pane" role="tabpanel" aria-labelledby="dev-tab" tabindex="0">
-                <div class="skill-chips">
+                <div class="skill-list">
                   <span>Python</span><span>Java (OOP, threads)</span><span>JavaScript</span><span>HTML &amp; CSS</span>
                   <span>Bootstrap 5</span><span>Django</span><span>SQL (Oracle, MySQL)</span><span>Git &amp; GitHub</span>
                   <span>Selenium testing</span><span>Roblox Studio (Luau)</span>
                 </div>
               </div>
               <div class="tab-pane fade" id="data-pane" role="tabpanel" aria-labelledby="data-tab" tabindex="0">
-                <div class="skill-chips">
+                <div class="skill-list">
                   <span>Tableau</span><span>Data cleaning</span><span>Dashboard design</span><span>Excel</span>
                   <span>Python data analysis</span><span>Database design</span><span>GDPR &amp; data governance</span>
                 </div>
               </div>
               <div class="tab-pane fade" id="soft-pane" role="tabpanel" aria-labelledby="soft-tab" tabindex="0">
-                <div class="skill-chips">
+                <div class="skill-list">
                   <span>Teamwork</span><span>Leadership</span><span>Customer communication</span>
                   <span>Working under pressure</span><span>Problem solving</span><span>Fast learner</span>
                 </div>
@@ -414,31 +389,31 @@
             <div class="d-grid gap-3">
               <div class="achievement card border-0 shadow-sm">
                 <div class="card-body d-flex gap-3 align-items-center">
-                  <i class="bi bi-cloud-check-fill fs-2 text-accent"></i>
+                  <i class="bi bi-cloud-check-fill fs-2 text-main"></i>
                   <div><strong>AWS Academy Graduate: Cloud Foundations</strong><div class="small text-body-secondary">Training badge, May 2026</div></div>
                 </div>
               </div>
               <div class="achievement card border-0 shadow-sm">
                 <div class="card-body d-flex gap-3 align-items-center">
-                  <i class="bi bi-router-fill fs-2 text-accent"></i>
+                  <i class="bi bi-router-fill fs-2 text-main"></i>
                   <div><strong>Cisco Networking Academy: Internet of Things</strong><div class="small text-body-secondary">Badge</div></div>
                 </div>
               </div>
               <div class="achievement card border-0 shadow-sm">
                 <div class="card-body d-flex gap-3 align-items-center">
-                  <i class="bi bi-trophy-fill fs-2 text-accent"></i>
+                  <i class="bi bi-trophy-fill fs-2 text-main"></i>
                   <div><strong>Captain, Old Bawn Basketball Team</strong><div class="small text-body-secondary">Led and organised the team</div></div>
                 </div>
               </div>
               <div class="achievement card border-0 shadow-sm">
                 <div class="card-body d-flex gap-3 align-items-center">
-                  <i class="bi bi-award-fill fs-2 text-accent"></i>
+                  <i class="bi bi-award-fill fs-2 text-main"></i>
                   <div><strong>French Student of the Year</strong> &amp; <strong>Attendance Award</strong><div class="small text-body-secondary">Secondary school</div></div>
                 </div>
               </div>
               <div class="achievement card border-0 shadow-sm">
                 <div class="card-body d-flex gap-3 align-items-center">
-                  <i class="bi bi-heart-pulse-fill fs-2 text-accent"></i>
+                  <i class="bi bi-heart-pulse-fill fs-2 text-main"></i>
                   <div><strong>QQI Level 5: Foundations of Community Care</strong><div class="small text-body-secondary">Elevation Training</div></div>
                 </div>
               </div>
@@ -448,28 +423,28 @@
       </div>
     </section>
 
-    <!-- ========== 7. CONTACT ========== -->
-    <section id="contact" class="section section-alt reveal">
+    <!-- Contact -->
+    <section id="contact" class="section section-alt">
       <div class="container">
         <h2 class="section-title">Contact me</h2>
+        <p class="section-subtitle">Send me a message or reach me directly.</p>
         <div class="row g-4">
           <div class="col-lg-5">
             <p>I'm open to graduate roles, internships and project collaborations. The best way to reach me is by email or LinkedIn.</p>
             <ul class="list-unstyled contact-list">
-              <li><i class="bi bi-envelope-fill text-accent"></i><a href="mailto:AdeyemiBusiness@gmail.com">AdeyemiBusiness@gmail.com</a></li>
-              <li><i class="bi bi-linkedin text-accent"></i><a href="https://www.linkedin.com/in/aremuadeyemi" target="_blank" rel="noopener">linkedin.com/in/aremuadeyemi</a></li>
-              <li><i class="bi bi-github text-accent"></i><a href="https://github.com/MichaelAdeyemi47" target="_blank" rel="noopener">github.com/MichaelAdeyemi47</a></li>
-              <li><i class="bi bi-geo-alt-fill text-accent"></i>Dublin, Ireland</li>
-              <li><i class="bi bi-clock-fill text-accent"></i>I usually reply within 1–2 days</li>
+              <li><i class="bi bi-envelope-fill text-main"></i><a href="mailto:AdeyemiBusiness@gmail.com">AdeyemiBusiness@gmail.com</a></li>
+              <li><i class="bi bi-linkedin text-main"></i><a href="https://www.linkedin.com/in/aremuadeyemi" target="_blank" rel="noopener">linkedin.com/in/aremuadeyemi</a></li>
+              <li><i class="bi bi-github text-main"></i><a href="https://github.com/MichaelAdeyemi47" target="_blank" rel="noopener">github.com/MichaelAdeyemi47</a></li>
+              <li><i class="bi bi-geo-alt-fill text-main"></i>Dublin, Ireland</li>
+              <li><i class="bi bi-clock-fill text-main"></i>I usually reply within 1–2 days</li>
             </ul>
-            <!-- Opens the contact modal -->
-            <button class="btn btn-accent" data-bs-toggle="modal" data-bs-target="#contactModal">
+            <button class="btn btn-main" data-bs-toggle="modal" data-bs-target="#contactModal">
               <i class="bi bi-person-lines-fill me-2"></i>View contact card
             </button>
           </div>
 
           <div class="col-lg-7">
-            <!-- Contact form (validation + character counter in script.js) -->
+            <!-- contact form -->
             <form id="contactForm" class="card border-0 shadow-sm p-4" novalidate>
               <div class="row g-3">
                 <div class="col-md-6 form-floating">
@@ -497,7 +472,7 @@
                 </div>
                 <div class="col-12 d-flex justify-content-between align-items-center">
                   <small class="text-body-secondary"><span id="charCount">0</span> / 500 characters</small>
-                  <button type="submit" class="btn btn-accent"><i class="bi bi-send me-2"></i>Send message</button>
+                  <button type="submit" class="btn btn-main"><i class="bi bi-send me-2"></i>Send message</button>
                 </div>
               </div>
             </form>
@@ -506,10 +481,11 @@
       </div>
     </section>
 
-    <!-- ========== 8. HOBBIES & INTERESTS ========== -->
-    <section id="hobbies" class="section reveal">
+    <!-- Hobbies & Interests -->
+    <section id="hobbies" class="section">
       <div class="container">
         <h2 class="section-title">Hobbies &amp; interests</h2>
+        <p class="section-subtitle">What I get up to outside of college.</p>
         <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
           <div class="col">
             <div class="card hobby-card h-100 border-0 shadow-sm text-center p-3">
@@ -544,7 +520,7 @@
     </section>
   </main>
 
-  <!-- ========== FOOTER ========== -->
+  <!-- Footer -->
   <footer class="py-4 text-center">
     <div class="container">
       <p class="mb-1">&copy; <span id="year"></span> Michael Adeyemi · Built with Bootstrap 5 and plain JavaScript</p>
@@ -552,15 +528,15 @@
     </div>
   </footer>
 
-  <!-- Back to top button (shown by JS after scrolling down) -->
-  <a href="#hero" id="backToTop" class="btn btn-accent back-to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
+  <!-- back to top button -->
+  <a href="#hero" id="backToTop" class="btn btn-main back-to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
 
-  <!-- ========== CONTACT MODAL ========== -->
+  <!-- Contact Modal -->
   <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 class="modal-title fs-5" id="contactModalLabel"><i class="bi bi-person-badge me-2 text-accent"></i>Contact details</h2>
+          <h2 class="modal-title fs-5" id="contactModalLabel"><i class="bi bi-person-badge me-2 text-main"></i>Contact details</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
@@ -574,7 +550,6 @@
           <ul class="list-group">
             <li class="list-group-item d-flex justify-content-between align-items-center">
               <span><i class="bi bi-envelope me-2"></i><span id="emailText">AdeyemiBusiness@gmail.com</span></span>
-              <!-- Copy email button -->
               <button class="btn btn-sm btn-outline-secondary" id="copyEmail" type="button" aria-label="Copy email address">
                 <i class="bi bi-clipboard"></i> Copy
               </button>
@@ -585,14 +560,14 @@
           </ul>
         </div>
         <div class="modal-footer">
-          <a href="mailto:AdeyemiBusiness@gmail.com" class="btn btn-accent"><i class="bi bi-envelope me-2"></i>Email me</a>
+          <a href="mailto:AdeyemiBusiness@gmail.com" class="btn btn-main"><i class="bi bi-envelope me-2"></i>Email me</a>
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ========== PROJECT DETAILS MODAL (content filled in by JS) ========== -->
+  <!-- Project Details Modal -->
   <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
       <div class="modal-content">
@@ -605,7 +580,7 @@
     </div>
   </div>
 
-  <!-- ========== TOAST (pop-up message after the form is sent) ========== -->
+  <!-- Toast -->
   <div class="toast-container position-fixed bottom-0 end-0 p-3">
     <div id="formToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
       <div class="toast-header">
@@ -617,7 +592,7 @@
     </div>
   </div>
 
-  <!-- Bootstrap JS (includes Popper for tooltips) + my script -->
+  <!-- scripts -->
   <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script src="js/script.js"></script>
 </body>
