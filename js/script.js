@@ -6,7 +6,7 @@
      3. Typing effect in the hero
      4. Dark / light mode toggle that remembers your choice
      5. Copy email to clipboard
-     6. Scroll effects: progress bar, back-to-top button, sections fading in
+     6. Scroll effects: progress bar and back-to-top button
    ========================================================= */
 
 
@@ -142,7 +142,7 @@ function createProjectCard(project, index) {
 
   return `
     <div class="col-md-6 col-lg-4">
-      <div class="card project-card h-100 border-0 shadow-sm" tabindex="0" role="button"
+      <div class="card project-card h-100" tabindex="0" role="button"
            data-index="${index}" aria-label="Open details for ${project.title}">
         <div class="card-body d-flex flex-column">
           <div class="d-flex justify-content-between align-items-start mb-3">
@@ -400,18 +400,6 @@ window.addEventListener("scroll", () => {
   // Back to top button appears after scrolling 600px
   backToTop.classList.toggle("show", window.scrollY > 600);
 });
-
-// Fade sections in the first time they come onto the screen
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);   // only animate once
-    }
-  });
-}, { threshold: 0.1 });
-
-document.querySelectorAll(".reveal").forEach(section => observer.observe(section));
 
 // Close the mobile menu after a link is tapped
 document.querySelectorAll("#navLinks .nav-link").forEach(link => {
