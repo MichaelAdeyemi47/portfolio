@@ -6,20 +6,16 @@
   <meta name="description" content="Portfolio of Michael (Aremu) Adeyemi, final-year Computing (Cloud) student at TU Dublin.">
   <title>Michael Adeyemi | Cloud Computing Student</title>
 
-  <!-- Bootstrap + icons -->
   <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
 
-  <!-- fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <!-- my css -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 
-<!-- scrollspy -->
 <body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="80" tabindex="0">
 
   <a class="visually-hidden-focusable skip-link" href="#about">Skip to main content</a>
@@ -44,7 +40,6 @@
           <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
           <li class="nav-item"><a class="nav-link" href="#hobbies">Hobbies</a></li>
           <li class="nav-item ms-lg-2">
-            <!-- dark mode button -->
             <button id="themeToggle" class="btn btn-sm btn-outline-secondary" type="button"
                     aria-label="Switch colour theme" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Switch light / dark mode">
               <i class="bi bi-moon-stars" id="themeIcon"></i>
@@ -143,7 +138,6 @@
           </div>
         </div>
 
-        <!-- grades -->
         <div class="accordion shadow-sm" id="gradesAccordion">
 
           <div class="accordion-item">
@@ -255,7 +249,6 @@
         <h2 class="section-title">Projects</h2>
         <p class="section-subtitle">Filter by type or search by name or technology. Click a project for more detail.</p>
 
-        <!-- filter + search -->
         <div class="d-flex flex-column flex-md-row gap-3 justify-content-between mb-4">
           <div class="btn-group flex-wrap" role="group" aria-label="Filter projects by category" id="filterButtons">
             <button type="button" class="btn btn-outline-main active" data-filter="all">All</button>
@@ -270,7 +263,6 @@
           </div>
         </div>
 
-        <!-- cards added by script.js -->
         <div class="row g-4" id="projectGrid"></div>
         <p id="noResults" class="text-center text-body-secondary mt-4 d-none">No projects match that search. Try another word.</p>
       </div>
@@ -334,7 +326,6 @@
 
         <div class="row g-4">
           <div class="col-lg-7">
-            <!-- skill tabs -->
             <ul class="nav nav-pills mb-3 flex-wrap gap-1" id="skillTabs" role="tablist">
               <li class="nav-item" role="presentation">
                 <button class="nav-link active" id="cloud-tab" data-bs-toggle="pill" data-bs-target="#cloud-pane" type="button" role="tab" aria-controls="cloud-pane" aria-selected="true">Cloud &amp; systems</button>
@@ -439,7 +430,6 @@
           </div>
 
           <div class="col-lg-7">
-            <!-- contact form -->
             <form id="contactForm" class="card border-0 shadow-sm p-4" novalidate>
               <div class="row g-3">
                 <div class="col-md-6 form-floating">
@@ -523,7 +513,6 @@
     </div>
   </footer>
 
-  <!-- back to top button -->
   <a href="#hero" id="backToTop" class="btn btn-main back-to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
 
   <!-- Contact Modal -->
@@ -587,7 +576,6 @@
     </div>
   </div>
 
-  <!-- scripts -->
   <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script src="js/script.js"></script>
 </body>
