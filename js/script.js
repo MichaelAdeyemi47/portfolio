@@ -2,8 +2,7 @@
 
 
 // ---------- Projects ----------
-// all my projects are stored here, the cards on the page are built from this array
-// so to add a new project I just add another object
+// project data, the cards are built from this
 const projects = [
   {
     title: "Disaster Recovery for Small Businesses",
@@ -118,15 +117,14 @@ const projects = [
   }
 ];
 
-// what the user has picked (starts as "all" with no search)
+// current filter + search
 let currentFilter = "all";
 let currentSearch = "";
 
 const projectGrid = document.getElementById("projectGrid");
 const noResults = document.getElementById("noResults");
 
-// returns the HTML for one project card using a template string
-// data-index stores which project it is so the modal can find it later
+// HTML for one card
 function createProjectCard(project, index) {
   const tags = project.tags.map(tag => `<span class="tag">${tag}</span>`).join(" ");
 
@@ -150,17 +148,14 @@ function createProjectCard(project, index) {
     </div>`;
 }
 
-// draws the cards that match the chosen category and search text
+// show cards that match the filter and search
 function renderProjects() {
   const search = currentSearch.toLowerCase();
 
-  // map() first so each project keeps its original index,
-  // then filter() keeps only the ones that match
   const matches = projects
     .map((project, index) => ({ project, index }))
     .filter(({ project }) => {
       const matchesFilter = currentFilter === "all" || project.category === currentFilter;
-      // search looks through the title, summary and tags
       const searchableText = (project.title + " " + project.summary + " " + project.tags.join(" ")).toLowerCase();
       const matchesSearch = searchableText.includes(search);
       return matchesFilter && matchesSearch;
@@ -168,27 +163,26 @@ function renderProjects() {
 
   projectGrid.innerHTML = matches.map(m => createProjectCard(m.project, m.index)).join("");
 
-  // show the "no projects match" message if nothing was found
   noResults.classList.toggle("d-none", matches.length > 0);
 }
 
-// filter buttons - move the active style to the clicked button and redraw
+// filter buttons
 document.querySelectorAll("#filterButtons button").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll("#filterButtons button").forEach(b => b.classList.remove("active"));
     button.classList.add("active");
-    currentFilter = button.dataset.filter;   // comes from data-filter="..." in the HTML
+    currentFilter = button.dataset.filter;
     renderProjects();
   });
 });
 
-// search box - redraws every time a letter is typed
+// search box
 document.getElementById("projectSearch").addEventListener("input", event => {
   currentSearch = event.target.value.trim();
   renderProjects();
 });
 
-// one Bootstrap modal is reused for every project, I just change what's inside it
+// project details modal
 const projectModal = new bootstrap.Modal(document.getElementById("projectModal"));
 
 function openProject(index) {
@@ -210,14 +204,13 @@ function openProject(index) {
   projectModal.show();
 }
 
-// the listener is on the grid, not each card (event delegation)
-// because the cards get deleted and recreated every time the filter changes
+// open a card on click (listener on the grid so it works after filtering)
 projectGrid.addEventListener("click", event => {
   const card = event.target.closest(".project-card");
   if (card) openProject(card.dataset.index);
 });
 
-// so keyboard users can open a card with Enter or Space
+// keyboard support
 projectGrid.addEventListener("keydown", event => {
   const card = event.target.closest(".project-card");
   if (card && (event.key === "Enter" || event.key === " ")) {
@@ -226,25 +219,22 @@ projectGrid.addEventListener("keydown", event => {
   }
 });
 
-// draw all the projects when the page first loads
+// draw the cards on page load
 renderProjects();
 
 
 // ---------- Contact form ----------
-// GitHub Pages can't send emails (no server), so the form opens the
-// visitor's own email app with everything filled in instead
+// opens the user's email app since GitHub Pages has no server
 const form = document.getElementById("contactForm");
 const messageBox = document.getElementById("message");
 const charCount = document.getElementById("charCount");
 
-// live character counter under the message box
+// character counter
 messageBox.addEventListener("input", () => {
   charCount.textContent = messageBox.value.length;
 });
 
-// check each field when the user clicks out of it so errors show early
-// checkValidity() uses the rules in the HTML (required, minlength, type="email")
-// is-valid / is-invalid are Bootstrap classes that show the green/red styles
+// check each field when you click out of it
 form.querySelectorAll("input, textarea").forEach(field => {
   field.addEventListener("blur", () => {
     field.classList.toggle("is-invalid", !field.checkValidity());
@@ -255,7 +245,6 @@ form.querySelectorAll("input, textarea").forEach(field => {
 form.addEventListener("submit", event => {
   event.preventDefault();   // stop the page reloading
 
-  // check every field again in case they skipped some
   let allValid = true;
   form.querySelectorAll("input, textarea").forEach(field => {
     const ok = field.checkValidity();
@@ -269,7 +258,7 @@ form.addEventListener("submit", event => {
     return;
   }
 
-  // build the email - encodeURIComponent makes spaces and symbols safe for a link
+  // build the email
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
   const reason = document.getElementById("reason").value;
@@ -280,7 +269,7 @@ form.addEventListener("submit", event => {
     + "?subject=" + encodeURIComponent(subject)
     + "&body=" + encodeURIComponent(body);
 
-  // show the Bootstrap toast in the corner, then clear the form
+  // show toast and reset
   document.getElementById("toastBody").textContent =
     `Thanks ${name}! Your email app should open with your message filled in.`;
   bootstrap.Toast.getOrCreateInstance(document.getElementById("formToast")).show();
@@ -292,17 +281,15 @@ form.addEventListener("submit", event => {
 
 
 // ---------- Typing effect ----------
-// types each phrase one letter at a time, pauses, deletes it, then does the next one
 const phrases = ["Cloud Computing Student", "Aspiring Cloud Engineer", "Full-Stack Web Developer", "Team Player"];
 const typedText = document.getElementById("typed");
-let phraseIndex = 0;                     // which phrase we're on
-let letterIndex = phrases[0].length;     // how many letters are showing (starts full)
-let deleting = true;                     // typing or deleting right now
+let phraseIndex = 0;
+let letterIndex = phrases[0].length;
+let deleting = true;
 
 function typeLoop() {
   const phrase = phrases[phraseIndex];
 
-  // add or remove one letter
   if (deleting) {
     letterIndex--;
   } else {
@@ -310,39 +297,38 @@ function typeLoop() {
   }
   typedText.textContent = phrase.substring(0, letterIndex);
 
-  let delay = deleting ? 45 : 90;   // deleting is faster than typing
+  let delay = deleting ? 45 : 90;
 
   if (!deleting && letterIndex === phrase.length) {
-    delay = 1800;            // finished typing, pause on the full phrase
+    delay = 1800;   // pause at the end
     deleting = true;
   } else if (deleting && letterIndex === 0) {
-    deleting = false;        // finished deleting, go to the next phrase
-    phraseIndex = (phraseIndex + 1) % phrases.length;   // % loops back to the first one
+    deleting = false;   // next phrase
+    phraseIndex = (phraseIndex + 1) % phrases.length;
     delay = 400;
   }
 
-  setTimeout(typeLoop, delay);   // the function calls itself again after the delay
+  setTimeout(typeLoop, delay);
 }
 
-// skip the animation if the user has reduced motion turned on in their settings
+// skip if reduced motion is on
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   setTimeout(typeLoop, 2000);
 }
 
 
 // ---------- Dark / light mode ----------
-// Bootstrap 5.3 switches all its colours when <html> has data-bs-theme="dark"
-// the choice is saved in localStorage so it's remembered next time
+// saved in localStorage
 const themeToggle = document.getElementById("themeToggle");
 const themeIcon = document.getElementById("themeIcon");
 
 function setTheme(theme) {
   document.documentElement.setAttribute("data-bs-theme", theme);
-  themeIcon.className = theme === "dark" ? "bi bi-sun" : "bi bi-moon-stars";   // swap the icon
-  try { localStorage.setItem("theme", theme); } catch (e) { }   // try/catch in case storage is blocked
+  themeIcon.className = theme === "dark" ? "bi bi-sun" : "bi bi-moon-stars";
+  try { localStorage.setItem("theme", theme); } catch (e) { }
 }
 
-// on page load use the saved theme, if there isn't one use the device setting
+// saved theme or device setting
 let savedTheme = null;
 try { savedTheme = localStorage.getItem("theme"); } catch (e) { }
 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -355,7 +341,6 @@ themeToggle.addEventListener("click", () => {
 
 
 // ---------- Copy email to clipboard ----------
-// button in the contact modal, uses the Clipboard API
 const copyButton = document.getElementById("copyEmail");
 
 copyButton.addEventListener("click", async () => {
@@ -366,7 +351,6 @@ copyButton.addEventListener("click", async () => {
   } catch (e) {
     copyButton.innerHTML = '<i class="bi bi-x"></i> Copy failed';
   }
-  // change the button text back after 2 seconds
   setTimeout(() => { copyButton.innerHTML = '<i class="bi bi-clipboard"></i> Copy'; }, 2000);
 });
 
@@ -374,12 +358,12 @@ copyButton.addEventListener("click", async () => {
 // ---------- Back to top button + mobile menu ----------
 const backToTop = document.getElementById("backToTop");
 
-// only show the back to top button once you've scrolled down 600px
+// show after scrolling 600px
 window.addEventListener("scroll", () => {
   backToTop.classList.toggle("show", window.scrollY > 600);
 });
 
-// on mobile the navbar menu stays open after tapping a link, so close it
+// close mobile menu after tapping a link
 document.querySelectorAll("#navLinks .nav-link").forEach(link => {
   link.addEventListener("click", () => {
     const menu = document.getElementById("navLinks");
@@ -391,8 +375,8 @@ document.querySelectorAll("#navLinks .nav-link").forEach(link => {
 
 
 // ---------- Bootstrap set-up + footer year ----------
-// Bootstrap tooltips don't work unless you switch them on with JS
+// turn on tooltips
 document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
 
-// footer year updates itself every year
+// footer year
 document.getElementById("year").textContent = new Date().getFullYear();
