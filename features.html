@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio Features | Michael Adeyemi | X00214760</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <style>
+    body { max-width: 900px; }
+    h2 { margin-top: 2rem; color: #0f766e; }
+    code { color: #0f766e; }
+  </style>
+</head>
+<body class="mx-auto p-4">
+
+  <h1 class="h2">Data Visualisation CA2: Portfolio Website</h1>
+  <p class="text-body-secondary">Michael Adeyemi · X00214760 · TU Dublin Tallaght · Lecturer: Ben Walsh</p>
+
+  <!-- ========== HOSTING URL ========== -->
+  <h2 class="h4">1. Where the website is hosted</h2>
+  <p>
+    Live site (GitHub Pages):
+    <a href="https://michaeladeyemi47.github.io/portfolio/">https://michaeladeyemi47.github.io/portfolio/</a>
+  </p>
+  <p>
+    Source code: <a href="https://github.com/MichaelAdeyemi47/portfolio">https://github.com/MichaelAdeyemi47/portfolio</a>
+  </p>
+
+  <!-- ========== BOOTSTRAP COMPONENTS ========== -->
+  <h2 class="h4">2. Bootstrap components used (Bootstrap 5.3)</h2>
+  <table class="table table-striped table-bordered align-middle">
+    <thead class="table-dark">
+      <tr><th>Component</th><th>Where it is used</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Grid system (container, row, col, gutters)</td><td>Layout of every section. Columns stack on mobile and sit side by side on desktop.</td></tr>
+      <tr><td>Navbar with collapse</td><td>Sticky top menu that turns into a hamburger menu on small screens.</td></tr>
+      <tr><td>Scrollspy</td><td>Highlights the menu link for the section currently on screen.</td></tr>
+      <tr><td>Buttons and button group</td><td>Hero calls to action, project filter buttons, form submit.</td></tr>
+      <tr><td>Cards</td><td>Projects, work experience, achievements, hobbies, education summary.</td></tr>
+      <tr><td>Modal (x2)</td><td>Contact details modal (opened from the hero and contact section) and a project details modal.</td></tr>
+      <tr><td>Accordion</td><td>Education: module grades for each year, with Year 4 open by default.</td></tr>
+      <tr><td>Tables (responsive, hover)</td><td>Module and grade tables inside the accordion.</td></tr>
+      <tr><td>Nav pills and tab panes</td><td>Skills grouped into four tabs: Cloud &amp; systems, Development, Data, Professional.</td></tr>
+      <tr><td>List group</td><td>Quick facts in About me, and the contact details in the modal.</td></tr>
+      <tr><td>Badges</td><td>Dates, years and status labels.</td></tr>
+      <tr><td>Forms (floating labels, input group, select, validation styles)</td><td>Contact form and the project search box.</td></tr>
+      <tr><td>Toast</td><td>Confirmation message after the contact form is sent.</td></tr>
+      <tr><td>Tooltips</td><td>Social icons and the theme toggle button.</td></tr>
+      <tr><td>Progress bar</td><td>Thin bar at the top of the page showing how far you have scrolled.</td></tr>
+      <tr><td>Colour modes (<code>data-bs-theme</code>)</td><td>Light and dark versions of the whole site.</td></tr>
+      <tr><td>Utilities</td><td>Spacing, flexbox, display and responsive visibility (e.g. hiding the module code column on phones).</td></tr>
+      <tr><td>Bootstrap Icons</td><td>Icons throughout the site.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ========== JAVASCRIPT FEATURES ========== -->
+  <h2 class="h4">3. Dynamic / JavaScript features (my own code in <code>js/script.js</code>)</h2>
+  <table class="table table-striped table-bordered align-middle">
+    <thead class="table-dark">
+      <tr><th>Feature</th><th>What it does</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Dynamic projects section</strong> (dynamic content)</td>
+        <td>All projects are stored in a JavaScript array and the cards are built from it when the page loads.
+            Filter buttons (Cloud, Web, Data, Games) and a live search box re-draw the cards as you type, with a
+            "no results" message. Clicking a card (or pressing Enter on it) fills the project modal with that project's details.</td>
+      </tr>
+      <tr>
+        <td><strong>Contact form validation</strong></td>
+        <td>Checks each field when you leave it and on submit, shows error messages, and moves focus to the first problem.
+            A live character counter tracks the message length. When everything is valid it opens the visitor's email app
+            with the subject and message filled in, shows a toast and resets the form.</td>
+      </tr>
+      <tr>
+        <td><strong>Typing effect</strong></td>
+        <td>The line under my name types and deletes a list of phrases in a loop.</td>
+      </tr>
+      <tr>
+        <td><strong>Dark / light mode toggle</strong></td>
+        <td>Switches the theme, uses the device setting by default, and saves the choice in <code>localStorage</code> so it is remembered.</td>
+      </tr>
+      <tr>
+        <td><strong>Copy email button</strong></td>
+        <td>In the contact modal, copies my email address to the clipboard and shows "Copied".</td>
+      </tr>
+      <tr>
+        <td><strong>Scroll effects</strong></td>
+        <td>Scroll progress bar, a back-to-top button that appears after scrolling down, and sections that fade in
+            when they come on screen (using <code>IntersectionObserver</code>). The mobile menu also closes itself after a link is tapped.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ========== DESIGN / UX ========== -->
+  <h2 class="h4">4. Design and user experience choices</h2>
+  <ul>
+    <li><strong>Light background by default</strong>: following Case Study 2 (colour with a dark background), white is the default because it is easiest to read. Dark mode is an option, and in dark mode the teal accent is made lighter because the contrast rules flip on a black background.</li>
+    <li><strong>Clear the clutter</strong> (Learning from poor visual design): no 3D effects, heavy borders or decoration that doesn't carry information. Plenty of white space around each section.</li>
+    <li><strong>Animation with a purpose</strong> (Case Study 6): sections fade in as you reach them so attention goes to one part of the story at a time, rather than animation for its own sake.</li>
+    <li><strong>One accent colour</strong> (teal) used only for actions and highlights, with neutral greys elsewhere, so the important things stand out.</li>
+    <li><strong>Clear visual hierarchy</strong>: large name and role in the hero, consistent section titles, and short text in scannable cards.</li>
+    <li><strong>Grouping (proximity and similarity)</strong>: related information is kept together in cards, tabs and the accordion, and similar items look the same.</li>
+    <li><strong>Progressive disclosure</strong>: older module grades and full project details are hidden until the visitor asks for them, so the page doesn't overwhelm.</li>
+    <li><strong>Responsive</strong>: tested at phone, tablet and desktop widths. Layout stacks on small screens and the navbar collapses.</li>
+    <li><strong>Accessibility</strong>: skip link, alt text, ARIA labels, keyboard-friendly project cards, colour contrast in both themes, and animations turned off for users who choose reduced motion.</li>
+  </ul>
+
+  <!-- ========== FILES ========== -->
+  <h2 class="h4">5. Files</h2>
+  <ul>
+    <li><code>index.html</code>: the portfolio page</li>
+    <li><code>css/style.css</code>: my own styles</li>
+    <li><code>js/script.js</code>: my own JavaScript</li>
+    <li><code>images/</code>: profile photo</li>
+    <li><code>vendor/</code>: Bootstrap 5.3 and Bootstrap Icons (stored locally so the site also works offline)</li>
+    <li><code>features.html</code>: this page</li>
+  </ul>
+
+  <p class="mt-4"><a href="index.html" class="btn btn-dark">Back to the portfolio</a></p>
+</body>
+</html>
