@@ -126,12 +126,14 @@ const noResults = document.getElementById("noResults");
 
 // HTML for one card
 function createProjectCard(project, index) {
-  const tags = project.tags.map(tag => `<span class="tag">${tag}</span>`).join(" ");
+  let tags = "";
+  for (let i = 0; i < project.tags.length; i++) {
+    tags += `<span class="tag">${project.tags[i]}</span> `;
+  }
 
   return `
     <div class="col-md-6 col-lg-4">
-      <div class="card project-card h-100" tabindex="0" role="button"
-           data-index="${index}" aria-label="Open details for ${project.title}">
+      <div class="card project-card h-100" tabindex="0" data-index="${index}">
         <div class="card-body d-flex flex-column">
           <div class="d-flex justify-content-between align-items-start mb-3">
             <div class="project-icon"><i class="bi ${project.icon}"></i></div>
@@ -151,25 +153,63 @@ function createProjectCard(project, index) {
 // show cards that match the filter and search
 function renderProjects() {
   const search = currentSearch.toLowerCase();
+  let html = "";
+  let count = 0;
 
-  const matches = projects
-    .map((project, index) => ({ project, index }))
-    .filter(({ project }) => {
-      const matchesFilter = currentFilter === "all" || project.category === currentFilter;
-      const searchableText = (project.title + " " + project.summary + " " + project.tags.join(" ")).toLowerCase();
-      const matchesSearch = searchableText.includes(search);
-      return matchesFilter && matchesSearch;
+  for (let i = 0; i < projects.length; i++) {
+    const project = projects[i];
+
+    // check the category
+    let rightCategory = false;
+    if (currentFilter === "all" || project.category === currentFilter) {
+      rightCategory = true;
+    }
+
+    // check the search box
+    const text = (project.title + " " + project.summary + " " + project.tags.join(" ")).toLowerCase();
+    const matchesSearch = text.includes(search);
+
+    if (rightCategory && matchesSearch) {
+      html += createProjectCard(project, i);
+      count++;
+    }
+  }
+
+  projectGrid.innerHTML = html;
+
+  // no results message
+  if (count === 0) {
+    noResults.classList.remove("d-none");
+  } else {
+    noResults.classList.add("d-none");
+  }
+
+  addCardClicks();
+}
+
+// click or Enter on a card opens it (has to run again after every filter)
+function addCardClicks() {
+  const cards = document.querySelectorAll(".project-card");
+
+  cards.forEach(card => {
+    card.addEventListener("click", () => {
+      openProject(card.dataset.index);
     });
 
-  projectGrid.innerHTML = matches.map(m => createProjectCard(m.project, m.index)).join("");
-
-  noResults.classList.toggle("d-none", matches.length > 0);
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        openProject(card.dataset.index);
+      }
+    });
+  });
 }
 
 // filter buttons
-document.querySelectorAll("#filterButtons button").forEach(button => {
+const filterButtons = document.querySelectorAll("#filterButtons button");
+
+filterButtons.forEach(button => {
   button.addEventListener("click", () => {
-    document.querySelectorAll("#filterButtons button").forEach(b => b.classList.remove("active"));
+    filterButtons.forEach(b => b.classList.remove("active"));
     button.classList.add("active");
     currentFilter = button.dataset.filter;
     renderProjects();
@@ -187,8 +227,16 @@ const projectModal = new bootstrap.Modal(document.getElementById("projectModal")
 
 function openProject(index) {
   const project = projects[index];
-  const bullets = project.details.map(d => `<li>${d}</li>`).join("");
-  const tags = project.tags.map(tag => `<span class="tag">${tag}</span>`).join(" ");
+
+  let bullets = "";
+  for (let i = 0; i < project.details.length; i++) {
+    bullets += `<li>${project.details[i]}</li>`;
+  }
+
+  let tags = "";
+  for (let i = 0; i < project.tags.length; i++) {
+    tags += `<span class="tag">${project.tags[i]}</span> `;
+  }
 
   document.getElementById("projectModalTitle").textContent = project.title;
   document.getElementById("projectModalBody").innerHTML = `
@@ -203,21 +251,6 @@ function openProject(index) {
 
   projectModal.show();
 }
-
-// open a card on click (listener on the grid so it works after filtering)
-projectGrid.addEventListener("click", event => {
-  const card = event.target.closest(".project-card");
-  if (card) openProject(card.dataset.index);
-});
-
-// keyboard support
-projectGrid.addEventListener("keydown", event => {
-  const card = event.target.closest(".project-card");
-  if (card && (event.key === "Enter" || event.key === " ")) {
-    event.preventDefault();
-    openProject(card.dataset.index);
-  }
-});
 
 // draw the cards on page load
 renderProjects();
@@ -234,11 +267,25 @@ messageBox.addEventListener("input", () => {
   charCount.textContent = messageBox.value.length;
 });
 
+// red or green border on a field
+function checkField(field) {
+  if (field.checkValidity()) {
+    field.classList.remove("is-invalid");
+    field.classList.add("is-valid");
+    return true;
+  } else {
+    field.classList.remove("is-valid");
+    field.classList.add("is-invalid");
+    return false;
+  }
+}
+
 // check each field when you click out of it
-form.querySelectorAll("input, textarea").forEach(field => {
+const fields = form.querySelectorAll("input, textarea");
+
+fields.forEach(field => {
   field.addEventListener("blur", () => {
-    field.classList.toggle("is-invalid", !field.checkValidity());
-    field.classList.toggle("is-valid", field.checkValidity());
+    checkField(field);
   });
 });
 
@@ -246,15 +293,13 @@ form.addEventListener("submit", event => {
   event.preventDefault();   // stop the page reloading
 
   let allValid = true;
-  form.querySelectorAll("input, textarea").forEach(field => {
-    const ok = field.checkValidity();
-    field.classList.toggle("is-invalid", !ok);
-    field.classList.toggle("is-valid", ok);
-    if (!ok) allValid = false;
+  fields.forEach(field => {
+    if (!checkField(field)) {
+      allValid = false;
+    }
   });
 
   if (!allValid) {
-    form.querySelector(".is-invalid").focus();   // jump to the first problem
     return;
   }
 
@@ -262,21 +307,19 @@ form.addEventListener("submit", event => {
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
   const reason = document.getElementById("reason").value;
-  const subject = `${reason} - from ${name}`;
-  const body = `${messageBox.value.trim()}\n\nFrom: ${name} (${email})`;
+  const subject = reason + " - from " + name;
+  const body = messageBox.value.trim() + "\n\nFrom: " + name + " (" + email + ")";
 
-  window.location.href = "mailto:AdeyemiBusiness@gmail.com"
-    + "?subject=" + encodeURIComponent(subject)
-    + "&body=" + encodeURIComponent(body);
+  window.location.href = "mailto:AdeyemiBusiness@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 
   // show toast and reset
-  document.getElementById("toastBody").textContent =
-    `Thanks ${name}! Your email app should open with your message filled in.`;
-  bootstrap.Toast.getOrCreateInstance(document.getElementById("formToast")).show();
+  document.getElementById("toastBody").textContent = "Thanks " + name + "! Your email app should open with your message filled in.";
+  const toast = new bootstrap.Toast(document.getElementById("formToast"));
+  toast.show();
 
   form.reset();
   charCount.textContent = "0";
-  form.querySelectorAll(".is-valid").forEach(f => f.classList.remove("is-valid"));
+  fields.forEach(field => field.classList.remove("is-valid"));
 });
 
 
@@ -297,24 +340,27 @@ function typeLoop() {
   }
   typedText.textContent = phrase.substring(0, letterIndex);
 
-  let delay = deleting ? 45 : 90;
+  let delay = 90;
+  if (deleting) {
+    delay = 45;
+  }
 
   if (!deleting && letterIndex === phrase.length) {
     delay = 1800;   // pause at the end
     deleting = true;
   } else if (deleting && letterIndex === 0) {
     deleting = false;   // next phrase
-    phraseIndex = (phraseIndex + 1) % phrases.length;
+    phraseIndex++;
+    if (phraseIndex === phrases.length) {
+      phraseIndex = 0;
+    }
     delay = 400;
   }
 
   setTimeout(typeLoop, delay);
 }
 
-// skip if reduced motion is on
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  setTimeout(typeLoop, 2000);
-}
+setTimeout(typeLoop, 2000);
 
 
 // ---------- Dark / light mode ----------
@@ -324,34 +370,46 @@ const themeIcon = document.getElementById("themeIcon");
 
 function setTheme(theme) {
   document.documentElement.setAttribute("data-bs-theme", theme);
-  themeIcon.className = theme === "dark" ? "bi bi-sun" : "bi bi-moon-stars";
-  try { localStorage.setItem("theme", theme); } catch (e) { }
+  localStorage.setItem("theme", theme);
+
+  if (theme === "dark") {
+    themeIcon.className = "bi bi-sun";
+  } else {
+    themeIcon.className = "bi bi-moon-stars";
+  }
 }
 
 // saved theme or device setting
-let savedTheme = null;
-try { savedTheme = localStorage.getItem("theme"); } catch (e) { }
-const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-setTheme(savedTheme || (prefersDark ? "dark" : "light"));
+const savedTheme = localStorage.getItem("theme");
+if (savedTheme) {
+  setTheme(savedTheme);
+} else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+  setTheme("dark");
+} else {
+  setTheme("light");
+}
 
 themeToggle.addEventListener("click", () => {
-  const current = document.documentElement.getAttribute("data-bs-theme");
-  setTheme(current === "dark" ? "light" : "dark");
+  if (document.documentElement.getAttribute("data-bs-theme") === "dark") {
+    setTheme("light");
+  } else {
+    setTheme("dark");
+  }
 });
 
 
 // ---------- Copy email to clipboard ----------
 const copyButton = document.getElementById("copyEmail");
 
-copyButton.addEventListener("click", async () => {
+copyButton.addEventListener("click", () => {
   const email = document.getElementById("emailText").textContent;
-  try {
-    await navigator.clipboard.writeText(email);
-    copyButton.innerHTML = '<i class="bi bi-check2"></i> Copied';
-  } catch (e) {
-    copyButton.innerHTML = '<i class="bi bi-x"></i> Copy failed';
-  }
-  setTimeout(() => { copyButton.innerHTML = '<i class="bi bi-clipboard"></i> Copy'; }, 2000);
+  navigator.clipboard.writeText(email);
+  copyButton.innerHTML = '<i class="bi bi-check2"></i> Copied';
+
+  // change it back after 2 seconds
+  setTimeout(() => {
+    copyButton.innerHTML = '<i class="bi bi-clipboard"></i> Copy';
+  }, 2000);
 });
 
 
@@ -360,15 +418,21 @@ const backToTop = document.getElementById("backToTop");
 
 // show after scrolling 600px
 window.addEventListener("scroll", () => {
-  backToTop.classList.toggle("show", window.scrollY > 600);
+  if (window.scrollY > 600) {
+    backToTop.classList.add("show");
+  } else {
+    backToTop.classList.remove("show");
+  }
 });
 
 // close mobile menu after tapping a link
-document.querySelectorAll("#navLinks .nav-link").forEach(link => {
+const navLinks = document.querySelectorAll("#navLinks .nav-link");
+const menu = document.getElementById("navLinks");
+
+navLinks.forEach(link => {
   link.addEventListener("click", () => {
-    const menu = document.getElementById("navLinks");
     if (menu.classList.contains("show")) {
-      bootstrap.Collapse.getOrCreateInstance(menu).hide();
+      bootstrap.Collapse.getInstance(menu).hide();
     }
   });
 });
@@ -376,7 +440,8 @@ document.querySelectorAll("#navLinks .nav-link").forEach(link => {
 
 // ---------- Bootstrap set-up + footer year ----------
 // turn on tooltips
-document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
+const tooltips = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+tooltips.forEach(el => new bootstrap.Tooltip(el));
 
 // footer year
 document.getElementById("year").textContent = new Date().getFullYear();
