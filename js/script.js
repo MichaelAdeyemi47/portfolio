@@ -1,8 +1,7 @@
 // script.js - JavaScript for my portfolio
 
 
-// ---------- Projects ----------
-// cards are built from this array, filtered by the buttons and search box
+// projects - cards are built from this array and filtered by the buttons and search box
 const projects = [
   {
     title: "Disaster Recovery for Small Businesses",
@@ -245,8 +244,7 @@ function openProject(index) {
 renderProjects();
 
 
-// ---------- Contact form ----------
-// checks the fields then opens the email app (GitHub Pages has no server)
+// contact form - checks the fields then opens the email app (GitHub Pages has no server)
 const form = document.getElementById("contactForm");
 const messageBox = document.getElementById("message");
 const charCount = document.getElementById("charCount");
@@ -307,7 +305,7 @@ form.addEventListener("submit", event => {
 });
 
 
-// ---------- Typing effect ----------
+// typing effect
 const phrases = ["Cloud Computing Student", "Aspiring Cloud Engineer", "Full-Stack Web Developer", "Team Player"];
 const typedText = document.getElementById("typed");
 let phraseIndex = 0;
@@ -347,8 +345,7 @@ function typeLoop() {
 setTimeout(typeLoop, 2000);
 
 
-// ---------- Dark / light mode ----------
-// choice is saved in localStorage
+// dark / light mode, saved in localStorage
 const themeToggle = document.getElementById("themeToggle");
 const themeIcon = document.getElementById("themeIcon");
 
@@ -381,7 +378,7 @@ themeToggle.addEventListener("click", () => {
 });
 
 
-// ---------- Copy email to clipboard ----------
+// copy email to clipboard
 const copyButton = document.getElementById("copyEmail");
 
 copyButton.addEventListener("click", () => {
@@ -395,7 +392,7 @@ copyButton.addEventListener("click", () => {
 });
 
 
-// ---------- Back to top button + mobile menu ----------
+// back to top button + mobile menu
 const backToTop = document.getElementById("backToTop");
 
 window.addEventListener("scroll", () => {
@@ -418,7 +415,7 @@ navLinks.forEach(link => {
 });
 
 
-// ---------- Bootstrap set-up + footer year ----------
+// bootstrap set-up + footer year
 const tooltips = document.querySelectorAll('[data-bs-toggle="tooltip"]');
 tooltips.forEach(el => new bootstrap.Tooltip(el));
 
