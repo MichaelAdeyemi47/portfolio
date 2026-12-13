@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 
-<!-- scrollspy highlights the current section in the navbar -->
+<!-- scrollspy -->
 <body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="80" tabindex="0">
 
   <a class="visually-hidden-focusable skip-link" href="#about">Skip to main content</a>
@@ -143,7 +143,7 @@
           </div>
         </div>
 
-        <!-- grades for each year, data-bs-parent means only one year opens at a time -->
+        <!-- grades -->
         <div class="accordion shadow-sm" id="gradesAccordion">
 
           <div class="accordion-item">
@@ -270,7 +270,7 @@
           </div>
         </div>
 
-        <!-- project cards are added here by renderProjects() in script.js -->
+        <!-- cards added by script.js -->
         <div class="row g-4" id="projectGrid"></div>
         <p id="noResults" class="text-center text-body-secondary mt-4 d-none">No projects match that search. Try another word.</p>
       </div>
@@ -334,7 +334,7 @@
 
         <div class="row g-4">
           <div class="col-lg-7">
-            <!-- skill tabs, each pill button shows one of the tab panes below -->
+            <!-- skill tabs -->
             <ul class="nav nav-pills mb-3 flex-wrap gap-1" id="skillTabs" role="tablist">
               <li class="nav-item" role="presentation">
                 <button class="nav-link active" id="cloud-tab" data-bs-toggle="pill" data-bs-target="#cloud-pane" type="button" role="tab" aria-controls="cloud-pane" aria-selected="true">Cloud &amp; systems</button>
@@ -439,7 +439,7 @@
           </div>
 
           <div class="col-lg-7">
-            <!-- contact form, novalidate turns off the browser popups so my own JS validation is used -->
+            <!-- contact form -->
             <form id="contactForm" class="card border-0 shadow-sm p-4" novalidate>
               <div class="row g-3">
                 <div class="col-md-6 form-floating">
@@ -526,7 +526,7 @@
   <!-- back to top button -->
   <a href="#hero" id="backToTop" class="btn btn-main back-to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
 
-  <!-- Contact Modal (opened by any button with data-bs-target="#contactModal") -->
+  <!-- Contact Modal -->
   <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -562,7 +562,7 @@
     </div>
   </div>
 
-  <!-- Project Details Modal, script.js fills in the content -->
+  <!-- Project Details Modal -->
   <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
       <div class="modal-content">
