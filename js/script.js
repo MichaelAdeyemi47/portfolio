@@ -1,20 +1,7 @@
-/* =========================================================
-   script.js - my own JavaScript for the portfolio
-   Features:
-     1. Projects: cards built from data, filter buttons, live search, detail modal
-     2. Contact form: validation, character counter, opens email app, toast message
-     3. Typing effect in the hero
-     4. Dark / light mode toggle that remembers your choice
-     5. Copy email to clipboard
-     6. Scroll effects: progress bar and back-to-top button
-   ========================================================= */
+// script.js - JavaScript for my portfolio
 
 
-/* ---------------------------------------------------------
-   1. PROJECTS (dynamic content)
-   All project info lives in this array. The cards on the page
-   are created from it, so adding a project = adding one object.
-   --------------------------------------------------------- */
+// ---------- Projects ----------
 const projects = [
   {
     title: "Disaster Recovery for Small Businesses",
@@ -129,14 +116,14 @@ const projects = [
   }
 ];
 
-// Keeps track of the filter and search the user has chosen
+// current filter and search text
 let currentFilter = "all";
 let currentSearch = "";
 
 const projectGrid = document.getElementById("projectGrid");
 const noResults = document.getElementById("noResults");
 
-// Builds the HTML for one project card
+// HTML for one project card
 function createProjectCard(project, index) {
   const tags = project.tags.map(tag => `<span class="tag">${tag}</span>`).join(" ");
 
@@ -160,11 +147,11 @@ function createProjectCard(project, index) {
     </div>`;
 }
 
-// Shows only the projects that match the chosen filter and search text
+// draw the cards that match the filter and search
 function renderProjects() {
   const search = currentSearch.toLowerCase();
 
-  // Keep each project's original position so the modal knows which one was clicked
+  // keep the original index so the modal knows which project was clicked
   const matches = projects
     .map((project, index) => ({ project, index }))
     .filter(({ project }) => {
@@ -176,11 +163,10 @@ function renderProjects() {
 
   projectGrid.innerHTML = matches.map(m => createProjectCard(m.project, m.index)).join("");
 
-  // Show the "no results" message if nothing matches
   noResults.classList.toggle("d-none", matches.length > 0);
 }
 
-// Filter buttons: change the filter, move the "active" style, re-draw
+// filter buttons
 document.querySelectorAll("#filterButtons button").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll("#filterButtons button").forEach(b => b.classList.remove("active"));
@@ -190,13 +176,13 @@ document.querySelectorAll("#filterButtons button").forEach(button => {
   });
 });
 
-// Search box: re-draw every time the user types
+// search box
 document.getElementById("projectSearch").addEventListener("input", event => {
   currentSearch = event.target.value.trim();
   renderProjects();
 });
 
-// Project detail modal: fill it with the clicked project's info, then open it
+// fill the project modal and open it
 const projectModal = new bootstrap.Modal(document.getElementById("projectModal"));
 
 function openProject(index) {
@@ -218,14 +204,13 @@ function openProject(index) {
   projectModal.show();
 }
 
-// One listener on the grid handles clicks on any card (event delegation),
-// so it still works after the cards are re-drawn by a filter
+// one click listener on the grid (event delegation) so it still works after filtering
 projectGrid.addEventListener("click", event => {
   const card = event.target.closest(".project-card");
   if (card) openProject(card.dataset.index);
 });
 
-// Keyboard users can open a card with Enter or Space
+// Enter or Space opens a card for keyboard users
 projectGrid.addEventListener("keydown", event => {
   const card = event.target.closest(".project-card");
   if (card && (event.key === "Enter" || event.key === " ")) {
@@ -237,22 +222,17 @@ projectGrid.addEventListener("keydown", event => {
 renderProjects();
 
 
-/* ---------------------------------------------------------
-   2. CONTACT FORM
-   Checks the fields, shows error messages, counts characters,
-   then opens the visitor's email app with the message filled in.
-   (A static site on GitHub Pages has no server to send email.)
-   --------------------------------------------------------- */
+// ---------- Contact form ----------
 const form = document.getElementById("contactForm");
 const messageBox = document.getElementById("message");
 const charCount = document.getElementById("charCount");
 
-// Live character counter
+// character counter
 messageBox.addEventListener("input", () => {
   charCount.textContent = messageBox.value.length;
 });
 
-// Check a field as soon as the user leaves it, so errors appear early
+// check each field when the user leaves it
 form.querySelectorAll("input, textarea").forEach(field => {
   field.addEventListener("blur", () => {
     field.classList.toggle("is-invalid", !field.checkValidity());
@@ -263,7 +243,6 @@ form.querySelectorAll("input, textarea").forEach(field => {
 form.addEventListener("submit", event => {
   event.preventDefault();   // stop the page reloading
 
-  // Mark every field as valid or invalid
   let allValid = true;
   form.querySelectorAll("input, textarea").forEach(field => {
     const ok = field.checkValidity();
@@ -277,7 +256,7 @@ form.addEventListener("submit", event => {
     return;
   }
 
-  // Build the email
+  // build the email and open the mail app
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
   const reason = document.getElementById("reason").value;
@@ -288,7 +267,7 @@ form.addEventListener("submit", event => {
     + "?subject=" + encodeURIComponent(subject)
     + "&body=" + encodeURIComponent(body);
 
-  // Show a friendly confirmation and reset the form
+  // show the toast and reset the form
   document.getElementById("toastBody").textContent =
     `Thanks ${name}! Your email app should open with your message filled in.`;
   bootstrap.Toast.getOrCreateInstance(document.getElementById("formToast")).show();
@@ -299,11 +278,7 @@ form.addEventListener("submit", event => {
 });
 
 
-/* ---------------------------------------------------------
-   3. TYPING EFFECT
-   Types each phrase letter by letter, pauses, deletes it,
-   then moves to the next phrase.
-   --------------------------------------------------------- */
+// ---------- Typing effect ----------
 const phrases = ["Cloud Computing Student", "Aspiring Cloud Engineer", "Full-Stack Web Developer", "Team Player"];
 const typedText = document.getElementById("typed");
 let phraseIndex = 0;
@@ -334,30 +309,25 @@ function typeLoop() {
   setTimeout(typeLoop, delay);
 }
 
-// Skip the animation for users who have turned off motion in their settings
+// don't animate if the user has reduced motion turned on
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   setTimeout(typeLoop, 2000);
 }
 
 
-/* ---------------------------------------------------------
-   4. DARK / LIGHT MODE
-   Bootstrap 5.3 changes its colours when <html> has
-   data-bs-theme="dark". The choice is saved in localStorage
-   so it is remembered next visit.
-   --------------------------------------------------------- */
+// ---------- Dark / light mode ----------
 const themeToggle = document.getElementById("themeToggle");
 const themeIcon = document.getElementById("themeIcon");
 
 function setTheme(theme) {
   document.documentElement.setAttribute("data-bs-theme", theme);
   themeIcon.className = theme === "dark" ? "bi bi-sun" : "bi bi-moon-stars";
-  try { localStorage.setItem("theme", theme); } catch (e) { /* storage blocked, ignore */ }
+  try { localStorage.setItem("theme", theme); } catch (e) { }
 }
 
-// On page load: use the saved choice, or else the device's setting
+// use the saved theme, otherwise the device setting
 let savedTheme = null;
-try { savedTheme = localStorage.getItem("theme"); } catch (e) { /* ignore */ }
+try { savedTheme = localStorage.getItem("theme"); } catch (e) { }
 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 setTheme(savedTheme || (prefersDark ? "dark" : "light"));
 
@@ -367,9 +337,7 @@ themeToggle.addEventListener("click", () => {
 });
 
 
-/* ---------------------------------------------------------
-   5. COPY EMAIL TO CLIPBOARD (inside the contact modal)
-   --------------------------------------------------------- */
+// ---------- Copy email to clipboard ----------
 const copyButton = document.getElementById("copyEmail");
 
 copyButton.addEventListener("click", async () => {
@@ -380,28 +348,25 @@ copyButton.addEventListener("click", async () => {
   } catch (e) {
     copyButton.innerHTML = '<i class="bi bi-x"></i> Copy failed';
   }
-  // Change the button back after 2 seconds
   setTimeout(() => { copyButton.innerHTML = '<i class="bi bi-clipboard"></i> Copy'; }, 2000);
 });
 
 
-/* ---------------------------------------------------------
-   6. SCROLL EFFECTS
-   --------------------------------------------------------- */
+// ---------- Scroll effects ----------
 const scrollBar = document.getElementById("scrollBar");
 const backToTop = document.getElementById("backToTop");
 
 window.addEventListener("scroll", () => {
-  // Progress bar: how far down the page we are, as a percentage
+  // progress bar width = how far down the page we are
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
   const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
   scrollBar.style.width = percent + "%";
 
-  // Back to top button appears after scrolling 600px
+  // show back to top after 600px
   backToTop.classList.toggle("show", window.scrollY > 600);
 });
 
-// Close the mobile menu after a link is tapped
+// close the mobile menu after tapping a link
 document.querySelectorAll("#navLinks .nav-link").forEach(link => {
   link.addEventListener("click", () => {
     const menu = document.getElementById("navLinks");
@@ -412,11 +377,9 @@ document.querySelectorAll("#navLinks .nav-link").forEach(link => {
 });
 
 
-/* ---------------------------------------------------------
-   BOOTSTRAP SET-UP + FOOTER YEAR
-   --------------------------------------------------------- */
-// Bootstrap tooltips only work after they are switched on with JS
+// ---------- Bootstrap set-up + footer year ----------
+// tooltips need to be switched on with JS
 document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
 
-// Footer year updates itself
+// footer year
 document.getElementById("year").textContent = new Date().getFullYear();
