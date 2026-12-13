@@ -1,4 +1,5 @@
 /* style.css - my styles on top of Bootstrap */
+/* colours are stored as variables so I only have to change them in one place */
 
 :root {
   --main: #1e3a5f;        /* navy - buttons, links, hero background */
@@ -41,6 +42,7 @@ a:hover { color: var(--main-dark); }
 }
 
 /* ----- buttons ----- */
+/* Bootstrap buttons use --bs-btn-* variables, so setting them gives me my own button colours */
 .btn-main {
   --bs-btn-color: #fff;
   --bs-btn-bg: var(--main);
@@ -79,21 +81,6 @@ a:hover { color: var(--main-dark); }
 
 [data-bs-theme="dark"] .text-bg-main { color: #111 !important; }
 
-/* ----- scroll progress bar ----- */
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  z-index: 1100;
-  background: transparent;
-}
-
-.scroll-progress .progress-bar {
-  background-color: var(--highlight);
-}
-
 /* ----- navbar ----- */
 .navbar {
   background-color: var(--bs-body-bg);
@@ -105,7 +92,7 @@ a:hover { color: var(--main-dark); }
   font-weight: 600;
 }
 
-/* ----- hero ----- */
+/* ----- hero (the navy header at the top) ----- */
 .hero {
   background-color: #1e3a5f;   /* stays navy in both themes */
   color: #fff;
@@ -168,7 +155,7 @@ a:hover { color: var(--main-dark); }
 /* ----- sections ----- */
 .section { padding: 4.5rem 0; }
 
-.section-alt { background-color: var(--light-bg); }
+.section-alt { background-color: var(--light-bg); }   /* every second section is slightly grey */
 
 .section-title {
   font-weight: 600;
@@ -188,6 +175,7 @@ a:hover { color: var(--main-dark); }
 }
 
 /* ----- projects ----- */
+/* the cards themselves are created in script.js */
 .search-box { max-width: 300px; }
 
 @media (max-width: 767.98px) {
@@ -279,6 +267,7 @@ footer {
 }
 
 /* ----- back to top button ----- */
+/* hidden by default, script.js adds the "show" class after scrolling */
 .back-to-top {
   position: fixed;
   right: 1.25rem;
@@ -293,6 +282,7 @@ footer {
 
 .back-to-top.show { display: flex; }
 
+/* stop the blinking cursor for people who turn off animations */
 @media (prefers-reduced-motion: reduce) {
   .cursor { animation: none; }
 }
