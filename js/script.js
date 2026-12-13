@@ -2,7 +2,7 @@
 
 
 // ---------- Projects ----------
-// project data, the cards are built from this
+// cards are built from this array, filtered by the buttons and search box
 const projects = [
   {
     title: "Disaster Recovery for Small Businesses",
@@ -117,14 +117,12 @@ const projects = [
   }
 ];
 
-// current filter + search
 let currentFilter = "all";
 let currentSearch = "";
 
 const projectGrid = document.getElementById("projectGrid");
 const noResults = document.getElementById("noResults");
 
-// HTML for one card
 function createProjectCard(project, index) {
   let tags = "";
   for (let i = 0; i < project.tags.length; i++) {
@@ -150,7 +148,6 @@ function createProjectCard(project, index) {
     </div>`;
 }
 
-// show cards that match the filter and search
 function renderProjects() {
   const search = currentSearch.toLowerCase();
   let html = "";
@@ -159,13 +156,11 @@ function renderProjects() {
   for (let i = 0; i < projects.length; i++) {
     const project = projects[i];
 
-    // check the category
     let rightCategory = false;
     if (currentFilter === "all" || project.category === currentFilter) {
       rightCategory = true;
     }
 
-    // check the search box
     const text = (project.title + " " + project.summary + " " + project.tags.join(" ")).toLowerCase();
     const matchesSearch = text.includes(search);
 
@@ -177,7 +172,6 @@ function renderProjects() {
 
   projectGrid.innerHTML = html;
 
-  // no results message
   if (count === 0) {
     noResults.classList.remove("d-none");
   } else {
@@ -187,7 +181,6 @@ function renderProjects() {
   addCardClicks();
 }
 
-// click or Enter on a card opens it (has to run again after every filter)
 function addCardClicks() {
   const cards = document.querySelectorAll(".project-card");
 
@@ -204,7 +197,6 @@ function addCardClicks() {
   });
 }
 
-// filter buttons
 const filterButtons = document.querySelectorAll("#filterButtons button");
 
 filterButtons.forEach(button => {
@@ -216,13 +208,11 @@ filterButtons.forEach(button => {
   });
 });
 
-// search box
 document.getElementById("projectSearch").addEventListener("input", event => {
   currentSearch = event.target.value.trim();
   renderProjects();
 });
 
-// project details modal
 const projectModal = new bootstrap.Modal(document.getElementById("projectModal"));
 
 function openProject(index) {
@@ -252,22 +242,19 @@ function openProject(index) {
   projectModal.show();
 }
 
-// draw the cards on page load
 renderProjects();
 
 
 // ---------- Contact form ----------
-// opens the user's email app since GitHub Pages has no server
+// checks the fields then opens the email app (GitHub Pages has no server)
 const form = document.getElementById("contactForm");
 const messageBox = document.getElementById("message");
 const charCount = document.getElementById("charCount");
 
-// character counter
 messageBox.addEventListener("input", () => {
   charCount.textContent = messageBox.value.length;
 });
 
-// red or green border on a field
 function checkField(field) {
   if (field.checkValidity()) {
     field.classList.remove("is-invalid");
@@ -280,7 +267,6 @@ function checkField(field) {
   }
 }
 
-// check each field when you click out of it
 const fields = form.querySelectorAll("input, textarea");
 
 fields.forEach(field => {
@@ -290,7 +276,7 @@ fields.forEach(field => {
 });
 
 form.addEventListener("submit", event => {
-  event.preventDefault();   // stop the page reloading
+  event.preventDefault();
 
   let allValid = true;
   fields.forEach(field => {
@@ -303,7 +289,6 @@ form.addEventListener("submit", event => {
     return;
   }
 
-  // build the email
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
   const reason = document.getElementById("reason").value;
@@ -312,7 +297,6 @@ form.addEventListener("submit", event => {
 
   window.location.href = "mailto:AdeyemiBusiness@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 
-  // show toast and reset
   document.getElementById("toastBody").textContent = "Thanks " + name + "! Your email app should open with your message filled in.";
   const toast = new bootstrap.Toast(document.getElementById("formToast"));
   toast.show();
@@ -346,10 +330,10 @@ function typeLoop() {
   }
 
   if (!deleting && letterIndex === phrase.length) {
-    delay = 1800;   // pause at the end
+    delay = 1800;
     deleting = true;
   } else if (deleting && letterIndex === 0) {
-    deleting = false;   // next phrase
+    deleting = false;
     phraseIndex++;
     if (phraseIndex === phrases.length) {
       phraseIndex = 0;
@@ -364,7 +348,7 @@ setTimeout(typeLoop, 2000);
 
 
 // ---------- Dark / light mode ----------
-// saved in localStorage
+// choice is saved in localStorage
 const themeToggle = document.getElementById("themeToggle");
 const themeIcon = document.getElementById("themeIcon");
 
@@ -379,7 +363,6 @@ function setTheme(theme) {
   }
 }
 
-// saved theme or device setting
 const savedTheme = localStorage.getItem("theme");
 if (savedTheme) {
   setTheme(savedTheme);
@@ -406,7 +389,6 @@ copyButton.addEventListener("click", () => {
   navigator.clipboard.writeText(email);
   copyButton.innerHTML = '<i class="bi bi-check2"></i> Copied';
 
-  // change it back after 2 seconds
   setTimeout(() => {
     copyButton.innerHTML = '<i class="bi bi-clipboard"></i> Copy';
   }, 2000);
@@ -416,7 +398,6 @@ copyButton.addEventListener("click", () => {
 // ---------- Back to top button + mobile menu ----------
 const backToTop = document.getElementById("backToTop");
 
-// show after scrolling 600px
 window.addEventListener("scroll", () => {
   if (window.scrollY > 600) {
     backToTop.classList.add("show");
@@ -425,7 +406,6 @@ window.addEventListener("scroll", () => {
   }
 });
 
-// close mobile menu after tapping a link
 const navLinks = document.querySelectorAll("#navLinks .nav-link");
 const menu = document.getElementById("navLinks");
 
@@ -439,9 +419,7 @@ navLinks.forEach(link => {
 
 
 // ---------- Bootstrap set-up + footer year ----------
-// turn on tooltips
 const tooltips = document.querySelectorAll('[data-bs-toggle="tooltip"]');
 tooltips.forEach(el => new bootstrap.Tooltip(el));
 
-// footer year
 document.getElementById("year").textContent = new Date().getFullYear();
