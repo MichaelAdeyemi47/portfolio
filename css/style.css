@@ -42,34 +42,35 @@ a:hover { color: var(--main-dark); }
 
 /* ----- buttons ----- */
 .btn-main {
-  --bs-btn-color: #fff;
-  --bs-btn-bg: var(--main);
-  --bs-btn-border-color: var(--main);
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: var(--main-dark);
-  --bs-btn-hover-border-color: var(--main-dark);
-  --bs-btn-active-bg: var(--main-dark);
+  background-color: var(--main);
+  border-color: var(--main);
+  color: white;
 }
 
-[data-bs-theme="dark"] .btn-main {
-  --bs-btn-color: #111;
-  --bs-btn-hover-color: #111;
+.btn-main:hover {
+  background-color: var(--main-dark);
+  border-color: var(--main-dark);
+  color: white;
 }
 
 .btn-outline-main {
-  --bs-btn-color: var(--main);
-  --bs-btn-border-color: var(--main);
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: var(--main);
-  --bs-btn-hover-border-color: var(--main);
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: var(--main);
-  --bs-btn-active-border-color: var(--main);
+  border-color: var(--main);
+  color: var(--main);
 }
 
-[data-bs-theme="dark"] .btn-outline-main {
-  --bs-btn-hover-color: #111;
-  --bs-btn-active-color: #111;
+.btn-outline-main:hover,
+.btn-outline-main.active {
+  background-color: var(--main);
+  border-color: var(--main);
+  color: white;
+}
+
+/* dark text on the light blue buttons in dark mode */
+[data-bs-theme="dark"] .btn-main,
+[data-bs-theme="dark"] .btn-main:hover,
+[data-bs-theme="dark"] .btn-outline-main:hover,
+[data-bs-theme="dark"] .btn-outline-main.active {
+  color: #111;
 }
 
 .text-bg-main {
