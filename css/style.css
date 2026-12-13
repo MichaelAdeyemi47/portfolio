@@ -1,13 +1,12 @@
 /* style.css - my styles on top of Bootstrap */
 
 :root {
-  --main: #1e3a5f;        /* navy - buttons, links, hero background */
-  --main-dark: #142a45;   /* navy hover */
-  --highlight: #e07a3f;   /* orange - small details only */
-  --light-bg: #f5f5f2;    /* off-white for every second section */
+  --main: #1e3a5f;
+  --main-dark: #142a45;
+  --highlight: #e07a3f;
+  --light-bg: #f5f5f2;
 }
 
-/* dark mode versions of my colours */
 [data-bs-theme="dark"] {
   --main: #8fb3de;
   --main-dark: #b3cbe8;
@@ -65,7 +64,6 @@ a:hover { color: var(--main-dark); }
   color: white;
 }
 
-/* dark text on the light blue buttons in dark mode */
 [data-bs-theme="dark"] .btn-main,
 [data-bs-theme="dark"] .btn-main:hover,
 [data-bs-theme="dark"] .btn-outline-main:hover,
@@ -93,7 +91,7 @@ a:hover { color: var(--main-dark); }
 
 /* ----- hero ----- */
 .hero {
-  background-color: #1e3a5f;   /* stays navy in both themes */
+  background-color: #1e3a5f;
   color: #fff;
   padding: 5rem 0;
 }
@@ -124,7 +122,6 @@ a:hover { color: var(--main-dark); }
 
 @keyframes blink { 50% { opacity: 0; } }
 
-/* white versions of the buttons for the navy hero */
 .hero .btn-hero {
   background: #fff;
   color: #1e3a5f;
