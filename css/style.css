@@ -1,5 +1,4 @@
 /* style.css - my styles on top of Bootstrap */
-/* colours are stored as variables so I only have to change them in one place */
 
 :root {
   --main: #1e3a5f;        /* navy - buttons, links, hero background */
@@ -42,7 +41,6 @@ a:hover { color: var(--main-dark); }
 }
 
 /* ----- buttons ----- */
-/* Bootstrap buttons use --bs-btn-* variables, so setting them gives me my own button colours */
 .btn-main {
   --bs-btn-color: #fff;
   --bs-btn-bg: var(--main);
@@ -92,7 +90,7 @@ a:hover { color: var(--main-dark); }
   font-weight: 600;
 }
 
-/* ----- hero (the navy header at the top) ----- */
+/* ----- hero ----- */
 .hero {
   background-color: #1e3a5f;   /* stays navy in both themes */
   color: #fff;
@@ -155,7 +153,7 @@ a:hover { color: var(--main-dark); }
 /* ----- sections ----- */
 .section { padding: 4.5rem 0; }
 
-.section-alt { background-color: var(--light-bg); }   /* every second section is slightly grey */
+.section-alt { background-color: var(--light-bg); }
 
 .section-title {
   font-weight: 600;
@@ -175,7 +173,6 @@ a:hover { color: var(--main-dark); }
 }
 
 /* ----- projects ----- */
-/* the cards themselves are created in script.js */
 .search-box { max-width: 300px; }
 
 @media (max-width: 767.98px) {
@@ -267,7 +264,6 @@ footer {
 }
 
 /* ----- back to top button ----- */
-/* hidden by default, script.js adds the "show" class after scrolling */
 .back-to-top {
   position: fixed;
   right: 1.25rem;
@@ -282,7 +278,6 @@ footer {
 
 .back-to-top.show { display: flex; }
 
-/* stop the blinking cursor for people who turn off animations */
 @media (prefers-reduced-motion: reduce) {
   .cursor { animation: none; }
 }
