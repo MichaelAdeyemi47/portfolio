@@ -1,8 +1,4 @@
-/* =========================================
-   style.css - custom styles for my portfolio
-   (Bootstrap 5.3 does most of the layout)
-   Colours: navy for the main colour, orange for small highlights
-   ========================================= */
+/* style.css - my styles on top of Bootstrap */
 
 :root {
   --main: #1e3a5f;        /* navy - buttons, links, hero background */
