@@ -89,10 +89,10 @@ const projects = [
   },
   {
     title: "PetalPod: Full-Stack Django Shop",
-    year: "Year 1",
+    year: "Year 2",
     category: "web",
     icon: "bi-flower1",
-    status: "Solo · Deployed",
+    status: "Solo",
     tags: ["Django", "Bootstrap 5", "CSS", "PythonAnywhere"],
     summary: "My first full-stack website, built solo and deployed live.",
     details: [
