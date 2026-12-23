@@ -93,6 +93,7 @@ const projects = [
     category: "web",
     icon: "bi-flower1",
     status: "Solo",
+    code: "https://github.com/MichaelAdeyemi47/petalpod",
     tags: ["Django", "Bootstrap 5", "CSS", "PythonAnywhere"],
     summary: "My first full-stack website, built solo and deployed live.",
     details: [
@@ -227,6 +228,11 @@ function openProject(index) {
     tags += `<span class="tag">${project.tags[i]}</span> `;
   }
 
+  let codeLink = "";
+  if (project.code) {
+    codeLink = `<a class="btn btn-main btn-sm mt-3" href="${project.code}" target="_blank" rel="noopener"><i class="bi bi-github me-1"></i>View code</a>`;
+  }
+
   document.getElementById("projectModalTitle").textContent = project.title;
   document.getElementById("projectModalBody").innerHTML = `
     <div class="d-flex flex-wrap gap-2 mb-3">
@@ -236,7 +242,8 @@ function openProject(index) {
     <p>${project.summary}</p>
     <h3 class="h6">What I did</h3>
     <ul>${bullets}</ul>
-    <div class="d-flex flex-wrap gap-1">${tags}</div>`;
+    <div class="d-flex flex-wrap gap-1">${tags}</div>
+    ${codeLink}`;
 
   projectModal.show();
 }
